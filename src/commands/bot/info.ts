@@ -4,7 +4,9 @@ import { EmbedBuilder } from "@client";
 import axios from "axios";
 
 export default defineCommand({
-	data: new SlashCommandBuilder().setName("info").setDescription("General info about CompliBot."),
+	data: new SlashCommandBuilder()
+		.setName("info")
+		.setDescription("General info about CompliBot Commands."),
 	async execute(interaction) {
 		const image = (
 			await axios.get<string>(`${interaction.client.tokens.apiUrl}settings/images.bot`)

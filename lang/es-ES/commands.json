@@ -41,7 +41,7 @@
             "not_found": "¡El comando `%COMMAND%` no existe!"
         },
         "info": {
-            "title": "Hola, soy CompliBot. Fui hecho para los servidores de Faithful en Discord.",
+            "title": "Hola, soy CompliBot Commands. Fui hecho para los servidores de Faithful en Discord.",
             "subtitle": "Y creo que salí bastante bien.",
             "features": {
                 "title": "Funcionalidades",
@@ -49,7 +49,7 @@
             },
             "developing": {
                 "title": "Desarrollando",
-                "description": "Mi código es totalmente público (escrito en TypeScript y Discord.js) y se puede clonar en mi repositorio de GitHub [aquí](https://github.com/faithful-resource-pack/complibot).\n\nSi estás interesado en desarrollar, contacta a <@360249987927638016> o <@173336582265241601> (en inglés) por más información."
+                "description": "Mi código es totalmente público (escrito en TypeScript y Discord.js) y se puede clonar en mi repositorio de GitHub [aquí](https://github.com/faithful-resource-pack/complibot-commands).\n\nSi estás interesado en desarrollar, contacta a <@360249987927638016> o <@173336582265241601> (en inglés) por más información."
             }
         }
     }
