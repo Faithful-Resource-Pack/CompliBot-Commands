@@ -38,7 +38,7 @@
             "not_found": "Příkaz `%COMMAND%` neexistuje!"
         },
         "info": {
-            "title": "Ahoj, já jsem CompliBot. Byl jsem vytvořen pro potřeby Discord serverů Faithfulu.",
+            "title": "Ahoj, já jsem CompliBot Commands. Byl jsem vytvořen pro potřeby Discord serverů Faithfulu.",
             "subtitle": "A myslím, že jsem se docela povedl.",
             "features": {
                 "title": "Funkce",
@@ -46,7 +46,7 @@
             },
             "developing": {
                 "title": "Vývoj",
-                "description": "Můj zdrojový kód (napsaný v TypeScriptu a Discord.js) je plně otevřený; můžeš si jej naklonovat z mého GitHub repozitáře [zde](https://github.com/faithful-resource-pack/complibot).\n\nPokud máš zájem pomoct s vývojem, kontaktuj <@360249987927638016> nebo <@173336582265241601> (anglicky) pro více informací."
+                "description": "Můj zdrojový kód (napsaný v TypeScriptu a Discord.js) je plně otevřený; můžeš si jej naklonovat z mého GitHub repozitáře [zde](https://github.com/faithful-resource-pack/complibot-commands).\n\nPokud máš zájem pomoct s vývojem, kontaktuj <@360249987927638016> nebo <@173336582265241601> (anglicky) pro více informací."
             }
         }
     }
