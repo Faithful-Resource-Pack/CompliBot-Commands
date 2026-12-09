@@ -38,7 +38,7 @@
             "not_found": "La commande `%COMMAND%` n'existe pas !"
         },
         "info": {
-            "title": "Bonjour, je suis CompliBot. J'ai été fait pour le serveur Discord « Faithful ».",
+            "title": "Bonjour, je suis CompliBot Commands. J'ai été fait pour le serveur Discord « Faithful ».",
             "subtitle": "Et je pense que l'on m'a bien codé.",
             "features": {
                 "title": "Fonctionnalités",
