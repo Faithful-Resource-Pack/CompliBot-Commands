@@ -69,7 +69,12 @@ export default defineCommand({
 		embedTitle += "!";
 		embed.setTitle(embedTitle);
 
-		if (response.count && !pack) embed.setDescription(response.count);
+		if (!pack)
+			embed.setDescription(
+				Object.entries(response.counts)
+					.map((i) => i.join(": "))
+					.join("\n"),
+			);
 
 		let fileName = `contributions-${user.username.replace(/\.|_/g, "-")}`;
 		if (pack) fileName += `-${pack.replace(/_/g, "-")}`;

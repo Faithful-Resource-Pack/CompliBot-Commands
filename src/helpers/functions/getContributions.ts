@@ -6,7 +6,7 @@ import { User } from "discord.js";
 
 export interface ContributionResult {
 	results: (Contribution & Texture)[];
-	count: string;
+	counts: Record<string, number>;
 	file: Buffer;
 }
 
@@ -46,34 +46,31 @@ export default async function getContributions(
 	current: boolean,
 	sort: string,
 ): Promise<ContributionResult> {
-	const contributionData = Object.values(
-		(
-			await axios.get<Contribution[]>(
-				`${client.tokens.apiUrl}contributions/${current ? "current" : "raw"}`,
+	const [contributions, textures] = await Promise.all([
+		axios
+			.get<Contribution[]>(
+				`${client.tokens.apiUrl}users/${user.id}/contributions${current ? "/current" : ""}`,
 			)
-		).data,
-	);
-
-	const withPack = pack ? contributionData.filter((c) => c.pack === pack) : contributionData;
-	const withUser = withPack.filter((contrib) => contrib.authors.includes(user.id));
-
-	const textures = (await axios.get<Record<string, Texture>>(`${client.tokens.apiUrl}textures/raw`))
-		.data;
+			.then((res) => res.data),
+		axios
+			.get<Record<string, Texture>>(`${client.tokens.apiUrl}textures/raw`)
+			.then((res) => res.data),
+	]);
 
 	// merge the two objects by id (faster than fetching individually)
-	const results: (Contribution & Texture)[] = withUser.map((contribution) => ({
+	const results: (Contribution & Texture)[] = contributions.map((contribution) => ({
 		...contribution,
 		...textures[contribution.texture],
 	}));
 
-	const packCount: Record<string, number> = {};
+	const counts: Record<string, number> = {};
 	const file = Buffer.from(
 		results
 			.sort(sortMethods[sort])
 			.map((data) => {
 				const packName = formatPack(data.pack).name;
-				packCount[packName] ||= 0;
-				++packCount[packName];
+				counts[packName] ||= 0;
+				++counts[packName];
 				return pack
 					? `[#${data.texture}] ${data.name}`
 					: `${packName}: [#${data.texture}] ${data.name}`;
@@ -84,8 +81,6 @@ export default async function getContributions(
 	return {
 		results,
 		file,
-		count: Object.entries(packCount)
-			.map((i) => i.join(": "))
-			.join("\n"),
+		counts,
 	};
 }
