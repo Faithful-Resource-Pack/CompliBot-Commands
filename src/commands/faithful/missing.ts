@@ -105,7 +105,11 @@ export default defineCommand({
 
 			const slug = `${pack.replace(/_/g, "-")}-${res.data.edition}`;
 			if (res.stats.missing)
-				files.push(new AttachmentBuilder(res.files.missing, { name: `missing-${slug}.txt` }));
+				files.push(
+					new AttachmentBuilder(Buffer.from(res.results.missing.join("\n"), "utf8"), {
+						name: `missing-${slug}.txt`,
+					}),
+				);
 
 			const { total, missing } = res.stats;
 			const percentage = formatPercentage(total - missing, total);

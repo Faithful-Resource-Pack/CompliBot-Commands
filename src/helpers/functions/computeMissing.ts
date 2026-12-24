@@ -28,9 +28,9 @@ interface MissingSuccess {
 		missing: number;
 		nonvanilla: number;
 	};
-	files: {
-		missing: Buffer;
-		nonvanilla: Buffer;
+	results: {
+		missing: string[];
+		nonvanilla: string[];
 	};
 }
 
@@ -172,9 +172,9 @@ export async function computeMissingEdition(
 			missing: missingResult.length,
 			nonvanilla: nonvanillaResult.length,
 		},
-		files: {
-			missing: Buffer.from(formatResults(missingResult), "utf8"),
-			nonvanilla: Buffer.from(formatResults(nonvanillaResult), "utf8"),
+		results: {
+			missing: missingResult.map(formatResult),
+			nonvanilla: nonvanillaResult.map(formatResult),
 		},
 	};
 }
@@ -258,9 +258,8 @@ export const walkRepo = (dir: string, filter: string[] = []): string[] =>
  * @param results array of results
  * @returns human readable string
  */
-export const formatResults = (results: string[]) =>
+export const formatResult = (results: string) =>
 	results
-		.join("\n")
 		.replace(/\\/g, "/")
 		.replace(/\/assets\/minecraft/g, "")
 		// only match at start of line so realms/optifine aren't affected

@@ -20,9 +20,9 @@
     "dependencies": {
         "@napi-rs/canvas": "^1.2.1",
         "@octokit/rest": "^22.0.1",
-        "axios": "^1.22.0",
+        "axios": "^1.23.0",
         "chalk": "^6.0.1",
-        "discord.js": "^14.28.1",
+        "discord.js": "^14.29.0",
         "gif-encoder-2": "^1.0.5",
         "ts-node": "^10.9.2",
         "tsconfig-paths": "^4.2.0"

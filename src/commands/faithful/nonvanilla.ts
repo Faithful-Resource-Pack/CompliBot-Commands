@@ -78,7 +78,11 @@ export default defineCommand({
 
 			const slug = `${pack.replace(/_/g, "-")}-${res.data.edition}`;
 			if (res.stats.nonvanilla)
-				files.push(new AttachmentBuilder(res.files.nonvanilla, { name: `nonvanilla-${slug}.txt` }));
+				files.push(
+					new AttachmentBuilder(Buffer.from(res.results.nonvanilla.join("\n"), "utf8"), {
+						name: `nonvanilla-${slug}.txt`,
+					}),
+				);
 
 			const { total, nonvanilla } = res.stats;
 			const percentage = formatPercentage(nonvanilla, total);
