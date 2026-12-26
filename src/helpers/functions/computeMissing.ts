@@ -152,10 +152,9 @@ export async function computeMissingEdition(
 	const missingResult = defaultTextures.filter((path) => !check.has(path));
 	const nonvanillaResult = requestTextures.filter((path) => {
 		const normalizedPath = path.replace(/\\/g, "/");
-		const validDir =
-			normalizedPath.startsWith("/assets/minecraft/textures") ||
-			normalizedPath.startsWith("/assets/realms") ||
-			normalizedPath.startsWith("/textures");
+		const validDir = ["/assets/minecraft/textures", "/assets/realms", "/textures"].some((path) =>
+			normalizedPath.startsWith(path),
+		);
 
 		return (
 			validDir &&
@@ -173,8 +172,8 @@ export async function computeMissingEdition(
 			nonvanilla: nonvanillaResult.length,
 		},
 		results: {
-			missing: missingResult.map(formatResult),
-			nonvanilla: nonvanillaResult.map(formatResult),
+			missing: missingResult.map(formatPath),
+			nonvanilla: nonvanillaResult.map(formatPath),
 		},
 	};
 }
@@ -213,20 +212,20 @@ export async function updateProgressChannel(client: Client, channelID: string, p
  * @returns Cloned path
  */
 export async function syncRepo(
-	packGitHub: PackGitHub,
+	{ org, repo }: PackGitHub,
 	version: string,
 	onProgress?: ProgressCallback,
 ) {
-	const url = `https://github.com/${packGitHub.org}/${packGitHub.repo}.git`;
-	const cwd = join(process.cwd(), BASE_REPOS_PATH, packGitHub.repo);
+	const url = `https://github.com/${org}/${repo}.git`;
+	const cwd = join(process.cwd(), BASE_REPOS_PATH, repo);
 
 	if (!existsSync(cwd)) {
-		await onProgress?.(`Downloading ${packGitHub.repo}…`);
+		await onProgress?.(`Downloading ${repo}…`);
 		await mkdir(cwd, { recursive: true });
 		await exec(`git clone ${url} .`, { cwd });
 	}
 
-	await onProgress?.(`Updating ${packGitHub.repo} to latest commit on branch \`${version}\`…`);
+	await onProgress?.(`Updating ${repo} to latest commit on branch \`${version}\`…`);
 	await series(
 		["git stash", "git remote update", "git fetch", `git checkout ${version}`, `git pull`],
 		{ cwd },
@@ -246,6 +245,7 @@ export const walkRepo = (dir: string, filter: string[] = []): string[] =>
 	walkSync(dir)
 		.filter(
 			(file) =>
+				!file.includes(".git") &&
 				ignoredTextures.allowed_extensions.some((ex) => file.endsWith(`.${ex}`)) &&
 				!filter.some((i) => file.includes(i)),
 		)
@@ -253,13 +253,13 @@ export const walkRepo = (dir: string, filter: string[] = []): string[] =>
 		.map((file) => file.replace(dir, ""));
 
 /**
- * Format an array of texture paths into a more human-readable format
+ * Format a full texture path into a more human-readable format
  * @author Evorp
- * @param results array of results
- * @returns human readable string
+ * @param path full texture path
+ * @returns human readable path
  */
-export const formatResult = (results: string) =>
-	results
+export const formatPath = (path: string) =>
+	path
 		.replace(/\\/g, "/")
 		.replace(/\/assets\/minecraft/g, "")
 		// only match at start of line so realms/optifine aren't affected
